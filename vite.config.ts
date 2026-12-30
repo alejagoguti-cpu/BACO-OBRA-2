@@ -13,13 +13,13 @@ const cesiumDev = (): Plugin => ({
       if (!f.startsWith(join(raiz)) || !existsSync(f) || !statSync(f).isFile()) return next();
       res.setHeader('Content-Type', tipos[extname(f)] ?? 'application/octet-stream'); createReadStream(f).pipe(res);
     };
-    server.middlewares.use('/BACO-OBRA/cesium', servir);
+    server.middlewares.use('/BACO-OBRA-2/cesium', servir);
     server.middlewares.use('/node_modules/cesium/Build/Cesium', servir);
   },
 });
 
 export default defineConfig({
-  base: '/BACO-OBRA/',
+  base: '/BACO-OBRA-2/',
   plugins: [cesiumDev()],
   resolve: {
     extensions: ['.ts', '.tsx', '.mts', '.mjs', '.js', '.jsx', '.json'],
