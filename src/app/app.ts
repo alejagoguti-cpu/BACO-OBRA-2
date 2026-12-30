@@ -11,6 +11,8 @@ import type { Bim } from './bim';
 import './shell.css';
 import './movil.css';
 import { abrirMas } from './movil-nav';
+import { vInventario, vBandeja } from './bandeja';
+import { iniciarPedidos, alCambiarPedidos, pedidos, abierto as pedidoAbierto } from './pedidos';
 import { iniciarAuth, perfil, salir, alCambiarSesion, ROL_TXT } from './auth';
 import { mostrarAcceso, cerrarAcceso, mostrarAprobacion, mostrarNuevaClave } from './login';
 import { conectarPresencia, desconectarPresencia, alCambiarPresencia, informarUbicacion, type Presente } from './presence';
@@ -49,13 +51,13 @@ const $ = (id: string) => document.getElementById(id)!;
 const NAV: [string, string, string][] = [
   ['mapa', 'Hoteles Colombia', 'globe'], ['fontana', 'Gemelo La Fontana', 'cube'], ['plan', 'Planeación', 'plan'], ['bim', 'Modelo BIM', 'obra'],
   ['novedades', 'Novedades', 'pin'], ['qr', 'Códigos QR', 'qr'], ['habitacion-216', 'Habitación 216', 'eye'],
-  ['resumen', 'Resumen', 'panel'], ['asistente', 'Asistente', 'spark'], ['equipo', 'Equipo', 'user'],
+  ['resumen', 'Resumen', 'panel'], ['inventario', 'Inventario', 'proveedores'], ['bandeja', 'Bandeja', 'send'], ['asistente', 'Asistente', 'spark'], ['equipo', 'Equipo', 'user'],
 ];
-const NAV_SEC: [string, string[]][] = [['Exploración espacial', ['mapa', 'fontana', 'bim', 'habitacion-216']], ['Gestión de obra', ['novedades', 'resumen', 'asistente', 'plan', 'equipo', 'qr']]];
+const NAV_SEC: [string, string[]][] = [['Exploración espacial', ['mapa', 'fontana', 'bim', 'habitacion-216']], ['Gestión de obra', ['novedades', 'bandeja', 'inventario', 'resumen', 'asistente', 'plan', 'equipo', 'qr']]];
 let compacta = false; try { compacta = localStorage.getItem('baco-side') === 'compacta'; } catch { /* */ }
 document.body.classList.toggle('side-compact', compacta);
 let presentes: Presente[] = [];
-const PAGES = ['equipo', 'asistente', 'resumen', 'panel', 'ia', 'plan', 'avance', 'proveedores', 'novedades', 'qr', 'entregables', 'honorarios'];
+const PAGES = ['equipo', 'asistente', 'resumen', 'panel', 'ia', 'plan', 'avance', 'proveedores', 'novedades', 'qr', 'entregables', 'honorarios', 'inventario', 'bandeja'];
 let route = ''; let anim = true;
 let disposePrototype: (() => void) | null = null;
 const filtroNov = { esp: 'todas', est: 'abiertas', q: '' };
@@ -213,7 +215,7 @@ function renderLogin(): void {
 async function trasLogin(): Promise<void> {
   cerrarAcceso();
   sincronizarPerfil();
-  if (perfil) { conectarPresencia(perfil); void iniciarNovedades(); void iniciarAvance(); void iniciarPersonal(); void cargarEquipo().then(() => { if (route === 'equipo') renderPage(); }); toast(`Sesión iniciada · ${perfil.nombre}`); }
+  if (perfil) { conectarPresencia(perfil); void iniciarNovedades(); void iniciarPedidos(); void iniciarAvance(); void iniciarPersonal(); void cargarEquipo().then(() => { if (route === 'equipo') renderPage(); }); toast(`Sesión iniciada · ${perfil.nombre}`); }
   $('layer').innerHTML = '';
   let pend = ''; try { pend = sessionStorage.getItem('baco-qr-pendiente') || ''; sessionStorage.removeItem('baco-qr-pendiente'); } catch { /* */ }
   const actual = location.hash.slice(1);
@@ -260,6 +262,8 @@ function pintarWho(): void {
     <p class="note">Presencia en tiempo real: solo quien tiene la plataforma abierta ahora. El historial de ingresos es aparte.</p></div>`;
   w.tabIndex = 0;
 }
+document.addEventListener('baco:repintar', () => { if (['inventario', 'bandeja'].includes(route.split('-')[0])) renderPage(); else if (route === 'panel') renderPage(); });
+alCambiarPedidos(() => { if (['inventario', 'bandeja', 'panel'].includes(route.split('-')[0])) renderPage(); });
 function renderChrome(): void {
   const sec = seccionDe(route);
   const ab = listaNovedades().filter((n) => n.estado !== 'Cerrada').length;
@@ -274,7 +278,7 @@ function renderChrome(): void {
     $('btnMas')?.addEventListener('click', () => abrirMas([
       { href: '#mapa', label: 'Hoteles Colombia', sub: 'Mapa del portafolio', icon: 'globe' }, { href: '#hoteles/la-fontana', label: 'Gemelo La Fontana', sub: 'Torre Suites en 3D', icon: 'obra' },
       { href: '#fontana/216/gemelo', label: 'Habitación 216', sub: 'Gemelo de la suite', icon: 'eye' }, { href: '#plan', label: 'Planeación', sub: 'Cronograma por semana', icon: 'plan' },
-      { href: '#resumen', label: 'Resumen', sub: 'Filtros y detalle', icon: 'panel' }, { href: '#qr', label: 'Códigos QR', sub: 'Por habitación y zona', icon: 'qr' },
+      { href: '#bandeja', label: 'Bandeja', sub: 'WhatsApp, novedades y pedidos', icon: 'send' }, { href: '#inventario', label: 'Inventario', sub: pedidos().filter(pedidoAbierto).length + ' pedidos abiertos', icon: 'proveedores' }, { href: '#resumen', label: 'Resumen', sub: 'Filtros y detalle', icon: 'panel' }, { href: '#qr', label: 'Códigos QR', sub: 'Por habitación y zona', icon: 'qr' },
       { href: '#equipo', label: 'Equipo', sub: 'Personas y roles', icon: 'user' }, { act: 'asAbrir', label: 'Asistente BIM', sub: 'Pregúntale a la obra', icon: 'spark' },
       { act: 'salir', label: 'Cerrar sesión', sub: perfil?.nombre ?? '', icon: 'logout' }])); }
   const m = migasActuales();
@@ -570,7 +574,7 @@ function renderPage(): void {
   const base = route.split('-')[0];
   if (!PAGES.includes(base)) { page.innerHTML = ''; page.className = ''; return; }
   const html = base === 'equipo' ? vEquipo() : base === 'asistente' ? `<header class="rs-head"><div><p class="eyebrow">ASISTENTE BIM · SOLO CONSULTA</p><h1>Pregúntale <b>a la obra.</b></h1><p class="sub">Responde con novedades, cronograma, avances validados y responsables registrados, y cita cada registro. No modifica datos.</p></div><a class="btn" href="#ia">${ic('wa')} Bitácora WhatsApp y 360° (demo anterior)</a></header>${vChat(false)}` : base === 'resumen' ? vResumen() : base === 'panel' ? vPanel() : base === 'ia' ? vAsistente(aiChat, waLog, modo360) : base === 'plan' ? vPlanPiso2() : base === 'avance' ? vAvance(habFiltro) : base === 'proveedores' ? vProveedores()
-    : base === 'novedades' ? vNovedadesPiso2() : base === 'qr' ? vQR() : base === 'entregables' ? vEntregables() : vHonorarios();
+    : base === 'novedades' ? vNovedadesPiso2() : base === 'inventario' ? vInventario() : base === 'bandeja' ? vBandeja() : base === 'qr' ? vQR() : base === 'entregables' ? vEntregables() : vHonorarios();
   const y = page.scrollTop;
   const focusId = document.activeElement?.id;
   const selStart = (document.activeElement as HTMLInputElement | null)?.selectionStart ?? null;
@@ -1004,7 +1008,7 @@ void cargarNovedades().then(() => { renderChrome(); if (PAGES.includes(route.spl
 addEventListener('twin:ruta', () => { route = decodeURIComponent(location.hash.slice(1)); renderChrome(); });
 alCambiarPresencia((l) => { presentes = l; pintarWho(); });
 alCambiarSesion((ev) => { if (ev === 'PASSWORD_RECOVERY') location.hash = 'nueva-clave'; });
-void iniciarAuth().then((p) => { if (p) { sincronizarPerfil(); conectarPresencia(p); void iniciarNovedades(); void iniciarAvance(); void iniciarPersonal(); void cargarEquipo(); } void go(); });
+void iniciarAuth().then((p) => { if (p) { sincronizarPerfil(); conectarPresencia(p); void iniciarNovedades(); void iniciarPedidos(); void iniciarAvance(); void iniciarPersonal(); void cargarEquipo(); } void go(); });
 alCambiarPersonal(() => { if (route === 'equipo') renderPage(); });
 function pintarPanelAs(): void { const pa = $('asisPanel'); if (pa.hidden) return; pa.innerHTML = vChat(true); const l = document.getElementById('asLogP'); if (l) l.scrollTop = l.scrollHeight; }
 alCambiarChat(() => { pintarPanelAs(); if (route === 'asistente') { renderPage(); const l = document.getElementById('asLog'); if (l) l.scrollTop = l.scrollHeight; } });

@@ -26,3 +26,10 @@ npm run build   # genera docs/ para GitHub Pages
 ```
 
 Prototipo de BACO Studio S.A.S. No es un sitio oficial de Hoteles Estelar.
+
+## WhatsApp, inventario y bandeja
+- **Bandeja** (`#bandeja`): todo lo que entra —novedades, pedidos y mensajes de WhatsApp— con quién, cuándo y por qué canal.
+- **Inventario** (`#inventario`): pedidos de material con estados (solicitado → aprobado → en camino → entregado).
+- **WhatsApp real**: `supabase/functions/whatsapp` (+ `LEEME.md`) y `supabase/migrations/20261230_whatsapp_inventario.sql`. Aún no están desplegados;
+  mientras tanto la Bandeja trae un simulador que usa el mismo clasificador (`src/app/clasificar.ts`).
+- Pruebas: `node tools/qa_funciones.mjs <carpeta>` (inicio móvil) y `node tools/qa_whatsapp.mjs <carpeta>` (flujo WhatsApp → registro), con el servidor de desarrollo en el puerto 5199.

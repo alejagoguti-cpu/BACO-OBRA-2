@@ -8,6 +8,8 @@ import { OBRA, DIA, fechaCorta, progAct, realAct, type Act } from './obra';
 import { S, listaNovedades, agregarNovedad, nuevoId } from './store';
 import { ESPECIALIDADES, TIPOS, UBICACIONES, type Novedad } from './data';
 import { esc, ic, toast } from './ui';
+import { pedidos, abierto as pedidoAbierto, mensajesWA } from './pedidos';
+import { formPedido, hace } from './bandeja';
 
 export const esMovil = (): boolean => matchMedia('(max-width:720px)').matches;
 
@@ -73,6 +75,9 @@ export function vInicioMovil(): string {
   const progDia = delDia(st.dia);
   const faseList = [...new Set(acts.map((a) => a.fase))].sort((a, b) => parseInt(a) - parseInt(b));
 
+  const pAb = pedidos().filter(pedidoAbierto), msgs = mensajesWA().slice(0, 3);
+  const entrada = `<div class="mi-in-k"><a href="#inventario"><b>${pAb.length}</b><small>Pedidos abiertos</small></a><a href="#bandeja"><b>${mensajesWA().filter((x) => x.estado !== 'procesado').length}</b><small>Por revisar</small></a><a href="#novedades"><b>${ab.length}</b><small>Novedades abiertas</small></a></div>`
+    + (msgs.map((x) => `<a class="mi-act sm" href="#bandeja"><span class="mi-act-i ${x.clase === 'pedido' ? 'or' : x.clase === 'novedad' ? 'bl' : 'rd'}">${ic(x.clase === 'pedido' ? 'proveedores' : 'send', 1.8)}</span><span class="mi-act-t"><b>${esc(x.texto)}</b><small>${esc(x.nombre || x.telefono)} · ${x.resultado_codigo ? esc(x.resultado_codigo) : 'revisar'} · ${hace(new Date(x.created_at).getTime())}</small></span></a>`).join('') || '<p class="mi-note">Aún no ha llegado nada por WhatsApp.</p>');
   return `<div class="mi">
   <header class="mi-top">
     <span class="mi-av" aria-hidden="true">${esc(iniciales(nombre))}</span>
@@ -96,8 +101,8 @@ export function vInicioMovil(): string {
 
   <div class="mi-acc" role="group" aria-label="Acciones rápidas">
     <button data-mi="nueva" class="pri">${ic('plus', 2)}<span>Reportar novedad</span></button>
-    <a href="#resumen">${ic('avance', 1.8)}<span>Registrar avance</span></a>
-    <a href="#qr">${ic('qr', 1.8)}<span>Escanear QR</span></a>
+    <button data-mi="pedido">${ic('proveedores', 1.8)}<span>Pedir material</span></button>
+    <a href="#bandeja">${ic('send', 1.8)}<span>Bandeja</span></a>
   </div>
 
   <h1 class="mi-t">Así va <b>${st.esp ? esc(nomEsp.toLowerCase()) : 'la remodelación'}</b></h1>
@@ -122,6 +127,9 @@ export function vInicioMovil(): string {
     ${progDia.slice(0, 4).map((a) => `<button class="mi-act sm" data-act="abrirBim" data-v="${a.esp}"><span class="mi-act-i ${realAct(a) >= 1 ? 'gr' : progAct(a) >= 1 ? 'rd' : 'bl'}">${ic('layers', 1.8)}</span><span class="mi-act-t"><b>${esc(a.fase.replace(/^\d+\.?\s*/, ''))}</b><small>Hab. ${esc(a.hab)} · ${esc(a.quien || 'Sin responsable')}</small></span>${anillo(realAct(a))}</button>`).join('') || '<p class="mi-note">Sin actividades programadas este día.</p>'}
     ${progDia.length > 4 ? `<a class="mi-mas" href="#plan">Ver ${progDia.length - 4} más en Planeación</a>` : ''}
   </section>
+
+  <div class="mi-sec"><h2>Entra por WhatsApp</h2><a href="#bandeja">Abrir bandeja</a></div>
+  <section class="mi-box mi-in">${entrada}</section>
 
   <div class="mi-sec"><h2>Progreso planeado</h2><a href="#avance">Ver semana</a></div>
   <section class="mi-plan" aria-label="Actividades por estado">
@@ -163,7 +171,7 @@ export function vInicioMovil(): string {
 }
 
 /* ---------------- hojas inferiores (notificaciones y formulario en 2 pasos) ---------------- */
-function hoja(html: string, id = 'mihoja'): HTMLElement {
+export function hoja(html: string, id = 'mihoja'): HTMLElement {
   document.getElementById(id)?.remove();
   const ov = document.createElement('div'); ov.id = id; ov.className = 'mas-ov';
   ov.innerHTML = `<div class="mas-sheet" role="dialog"><span class="mas-grip"></span>${html}</div>`;
@@ -235,6 +243,7 @@ document.addEventListener('click', (e) => {
   else if (k === 'est') { st.est = v as typeof st.est; repintar(); }
   else if (k === 'nueva') formNovedad();
   else if (k === 'notif') notificaciones();
+  else if (k === 'pedido') formPedido();
   else if (k === 'limpiar') { const i = document.getElementById('miq') as HTMLInputElement | null; if (i) { i.value = ''; i.focus(); } buscar(''); }
 });
 document.addEventListener('input', (e) => { const t = e.target as HTMLElement; if (t.id === 'miq') buscar((t as HTMLInputElement).value); });

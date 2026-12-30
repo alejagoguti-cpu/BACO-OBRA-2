@@ -264,3 +264,53 @@
 .mi .mi-search>input,.mi .mi-search>input:focus{outline:0!important;box-shadow:none!important;border:0!important;background:transparent!important;border-radius:0}
 .mi .mi-search:focus-within{box-shadow:0 0 0 2px #F0584B,var(--sh)}
 .mi-cal-t b{white-space:nowrap}
+
+/* ====== Inventario y Bandeja (escritorio y celular) ====== */
+.bd-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 16px}.bd-ks3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bd-k{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:22px;background:var(--card,#fff);box-shadow:0 14px 34px -24px rgba(24,36,70,.35),0 0 0 1px rgba(24,36,70,.05);border-left:4px solid var(--c)}
+div.bd-k{cursor:default}.bd-k b{font-size:30px;font-weight:800;line-height:1;color:#14161A}.bd-k small{font-size:12.5px;font-weight:700;color:#7B8494}
+.bd-k.k1{--c:#4C7CF0}.bd-k.k2{--c:#F5A12B}.bd-k.k3{--c:#EE6A14}.bd-k.k4{--c:#14A56B}.bd-k.on{box-shadow:0 0 0 2px var(--c),0 14px 34px -24px rgba(24,36,70,.35)}
+.bd-seg{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:var(--card,#fff);box-shadow:0 0 0 1px rgba(24,36,70,.07);margin-bottom:14px;max-width:100%;overflow-x:auto;scrollbar-width:none}.bd-seg::-webkit-scrollbar{display:none}
+.bd-seg>button{all:unset;cursor:pointer;flex:none;padding:9px 16px;border-radius:99px;font-weight:800;font-size:13.5px;color:#6C7586;white-space:nowrap}.bd-seg>button.on{background:#14161A;color:#fff}
+.bd-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.bd-vacio{grid-column:1/-1;padding:30px;text-align:center;color:#7B8494;font-weight:600}
+.bd-item{padding:16px;border-radius:26px;background:var(--card,#fff);box-shadow:0 14px 34px -24px rgba(24,36,70,.35),0 0 0 1px rgba(24,36,70,.05);min-width:0}
+.bd-item-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bd-item-h em,.bd-ent>em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#8A93A3;white-space:nowrap}
+.bd-item h3{margin:10px 0 2px;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}.bd-sub{margin:0;color:#7B8494;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.bd-item-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bd-cod{font:800 11.5px/1 "Urbanist",sans-serif;padding:6px 9px;border-radius:9px;background:#F1F3F7;color:#465062;letter-spacing:.02em}
+.bd-can{display:inline-flex;align-items:center;gap:5px;font:800 11.5px/1 "Urbanist",sans-serif;padding:6px 10px 6px 8px;border-radius:99px;background:#F1F3F7;color:#465062;white-space:nowrap}.bd-can .ic{width:13px;height:13px}
+.bd-can.whatsapp{background:#DDF5EA;color:#0E8A57}.bd-can.whatsapp-revision{background:#FDE0E5;color:#C8334F}.bd-can.qr{background:#E3EBFD;color:#3F67D4}
+.bd-pri{font:800 11.5px/1 "Urbanist",sans-serif;padding:6px 9px;border-radius:9px;text-transform:capitalize;background:#F1F3F7;color:#6C7586}.bd-pri.alta{background:#FDE0E5;color:#C8334F}.bd-pri.media{background:#FFEAD3;color:#C46A0E}
+.bd-est{font:800 12px/1 "Urbanist",sans-serif;padding:7px 11px;border-radius:99px;background:#F1F3F7;color:#465062}
+.bd-est.solicitado{background:#E3EBFD;color:#3F67D4}.bd-est.aprobado{background:#FFEAD3;color:#C46A0E}.bd-est.en_camino{background:#FFE1D1;color:#D4560C}.bd-est.entregado{background:#DDF5EA;color:#0E8A57}.bd-est.cancelado{background:#EEF1F6;color:#8A93A3}
+.bd-btn{all:unset;cursor:pointer;box-sizing:border-box;padding:9px 14px;border-radius:99px;background:#F1F3F7;font:800 13px "Urbanist",sans-serif;color:#14161A}.bd-btn.pri{background:#14161A;color:#fff;margin-left:auto}.bd-btn:active{transform:scale(.97)}
+.bd-item-f .bd-btn.pri+.bd-btn{margin-left:0}
+
+.bd-wa{padding:16px;border-radius:28px;background:linear-gradient(180deg,#FFF4F2,#fff);box-shadow:0 14px 34px -24px rgba(24,36,70,.35),0 0 0 1px rgba(240,88,75,.14);margin-bottom:14px}.bd-wa.on{background:linear-gradient(180deg,#E8F8F0,#fff);box-shadow:0 0 0 1px rgba(20,165,107,.25)}
+.bd-wa-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}.bd-wa-h b{display:block;font-size:16px;font-weight:800}.bd-wa-h small{display:block;color:#7B8494;font-size:12.5px;font-weight:600;line-height:1.35;margin-top:2px}
+.bd-wa-i{width:44px;height:44px;border-radius:15px;background:#25D366;color:#fff;display:grid;place-items:center;flex:none}.bd-wa-i .ic{width:22px;height:22px}
+.bd-lb{display:block;margin:0 2px 8px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7B8494}
+#bdTxt,.bd-in{width:100%;box-sizing:border-box;border:1.5px solid #E4E8EF;border-radius:18px;background:#fff;padding:13px 14px;font:600 15px "Urbanist",sans-serif;color:#14161A;outline:0}
+#bdTxt:focus,.bd-in:focus{border-color:#F0584B}
+.bd-ej{display:flex;gap:6px;overflow-x:auto;margin:10px 0;scrollbar-width:none}.bd-ej::-webkit-scrollbar{display:none}
+.bd-ej>button{all:unset;cursor:pointer;flex:none;padding:8px 12px;border-radius:99px;background:#F1F3F7;font:700 12.5px "Urbanist",sans-serif;color:#465062}
+.bd-send{width:100%;justify-content:center}.bd-res{margin:12px 2px 0;padding:12px 14px;border-radius:16px;background:#F4F6FA;font-weight:700;font-size:14px;line-height:1.35}
+.bd-ent{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:24px;background:var(--card,#fff);box-shadow:0 14px 34px -24px rgba(24,36,70,.35),0 0 0 1px rgba(24,36,70,.05);color:inherit;text-decoration:none;min-width:0}
+.bd-ent-i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:#E3EBFD;color:#4C7CF0}.bd-ent-i .ic{width:20px;height:20px}
+.bd-ent.pedido .bd-ent-i{background:#FFEAD3;color:#EE7A14}.bd-ent.mensaje .bd-ent-i{background:#FDE0E5;color:#E23D5C}
+.bd-ent-t{flex:1;min-width:0}.bd-ent-t>b{display:block;font-size:14.5px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}.bd-ent-t>small{display:block;font-size:12.5px;color:#7B8494;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.bd-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bd-in+.mi-lb,.bd-dos{margin-top:0}.bd-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* inicio móvil: bloque «Entra por WhatsApp» */
+.mi-in{display:grid;gap:8px;padding:14px}
+.mi-in-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}.mi-in-k a{padding:12px;border-radius:18px;background:#F4F6FA;display:flex;flex-direction:column;gap:2px}
+.mi-in-k b{font-size:24px;font-weight:800;line-height:1}.mi-in-k small{font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.2}
+.mi-in .mi-act{background:#F4F6FA;box-shadow:none}
+
+@media (max-width:720px){
+  .bd-ks{grid-template-columns:1fr 1fr}.bd-ks3{grid-template-columns:repeat(3,minmax(0,1fr))}.bd-ks3 .bd-k{padding:12px}.bd-ks3 .bd-k b{font-size:24px}
+  .bd-lista{grid-template-columns:minmax(0,1fr)}.bd-seg{display:flex}.bd-seg>button{padding:9px 14px}
+  .bd-item-h em{margin-left:auto}
+}
