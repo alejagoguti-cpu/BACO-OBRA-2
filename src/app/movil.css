@@ -1,23 +1,35 @@
+.rail .rl-m{display:none}
 /* Rediseño móvil (≤720px) · estilo "Livingo": blanco roto, tarjetas muy redondeadas, píldora de navegación oscura con círculo activo blanco,
    chips en píldora y tarjetas de datos pequeñas. Solo afecta celulares; escritorio queda igual. */
 @media (max-width:720px){
   #app{--m-ink:#0E1B2E;--m-pill:#15171C;--m-pill-ic:#9FB0C6;--m-sky:#E4F0F8;--m-card:#FFFFFF;--m-r:28px;--m-gold:#B79E66}
 
-  /* ---------- navegación inferior: píldora oscura, ícono activo = círculo blanco ---------- */
+  /* ---------- navegación inferior: píldora negra de 5 botones, el activo es un círculo blanco (Livingo) ---------- */
   #app .rail,#app .rail.side{
-    position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));top:auto;transform:none;width:auto;height:64px;max-width:none;
-    display:flex;flex-direction:row;align-items:center;gap:6px;padding:7px 9px;border-radius:99px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
-    background:var(--m-pill);border:1px solid rgba(255,255,255,.06);box-shadow:0 14px 34px -10px rgba(8,16,30,.55);backdrop-filter:none;-webkit-backdrop-filter:none}
-  #app .rail::-webkit-scrollbar{display:none}
-  #app .rail a,#app .rail.side a{flex:none;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;display:grid;place-items:center;
-    background:transparent;color:var(--m-pill-ic);box-shadow:none;transition:background .25s,color .25s,transform .25s}
-  #app .rail a:hover{transform:none}
-  #app .rail a:active{transform:scale(.92)}
-  #app .rail a[aria-current="page"]{background:#fff;color:var(--m-pill);box-shadow:0 4px 14px -4px rgba(0,0,0,.45)}
-  #app .rail a .ic{width:21px;height:21px}
-  #app .rail a .dot{top:3px;right:2px;border:2px solid var(--m-pill);min-width:18px;height:18px;font-size:10px}
-  #app .rail a[aria-current="page"] .dot{border-color:#fff}
-  body.con-sesion #app .page,#app .page{padding-bottom:104px}
+    position:fixed;left:18px;right:18px;bottom:calc(14px + env(safe-area-inset-bottom,0px));top:auto;transform:none;width:auto;height:68px;max-width:none;
+    display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:0;padding:9px 11px;border-radius:99px;overflow:visible;
+    background:var(--m-pill);border:0;box-shadow:0 16px 36px -12px rgba(10,14,24,.55);backdrop-filter:none;-webkit-backdrop-filter:none}
+  #app .rail .logo,#app .rail .rl-d{display:none!important}
+  #app .rail .rl-m{display:grid!important;place-items:center;flex:none;width:50px;height:50px;min-width:50px;min-height:50px;padding:0;border:0;border-radius:50%;
+    background:transparent;color:#B9C0CC;box-shadow:none;cursor:pointer;position:relative;transition:background .25s,color .25s,transform .2s}
+  #app .rail .rl-m:active{transform:scale(.9)}
+  #app .rail .rl-m[aria-current="page"]{background:#fff;color:var(--m-pill);box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+  #app .rail .rl-m .ic{width:23px;height:23px}
+  #app .rail .rl-m .dot{position:absolute;top:2px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#F2701B;color:#fff;font:800 10.5px/15px "Urbanist",sans-serif;border:2px solid var(--m-pill);text-align:center}
+  #app .rail .rl-m[aria-current="page"] .dot{border-color:#fff}
+  body.con-sesion #app .page,#app .page{padding-bottom:112px}
+
+  /* hoja «Más» */
+  .mas-ov{position:fixed;inset:0;z-index:90;background:rgba(14,18,28,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;animation:masIn .2s ease both}
+  .mas-sheet{width:100%;max-height:82vh;overflow:auto;background:#fff;border-radius:32px 32px 0 0;padding:10px 18px calc(28px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 50px -20px rgba(0,0,0,.4);animation:masUp .28s cubic-bezier(.2,.9,.25,1) both;font-family:"Urbanist",sans-serif}
+  .mas-grip{display:block;width:44px;height:5px;border-radius:3px;background:#D9DEE6;margin:2px auto 14px}
+  .mas-sheet h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 4px 14px;color:#14161A}
+  .mas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mas-it{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;background:#F4F6FA;color:#14161A;min-width:0}
+  .mas-it:active{background:#E9EDF4}
+  .mas-i{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;color:#14161A;box-shadow:0 0 0 1px rgba(24,36,70,.06)}.mas-i .ic{width:20px;height:20px}
+  .mas-t{min-width:0}.mas-t b{display:block;font-size:14.5px;font-weight:800;line-height:1.15}.mas-t small{display:block;font-size:11.5px;font-weight:600;color:#7B8494;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @keyframes masIn{from{opacity:0}}@keyframes masUp{from{transform:translateY(40px);opacity:0}}
 
   /* ---------- barra superior: migas + acciones circulares, sin recortes ---------- */
   #app .topbar{left:12px!important;right:12px!important;gap:8px;top:max(12px,env(safe-area-inset-top,0px))}
@@ -79,7 +91,7 @@
   #app .page:has(.mi){padding-top:0}
   #app .page:has(.mi) .wrap{padding:0 16px}
 }
-.mi{--o1:#F5A12B;--o2:#EE6A14;--ink:#14161A;--mut:#7B8494;--card:#fff;--sh:0 14px 34px -22px rgba(24,36,70,.30),0 0 0 1px rgba(24,36,70,.04);color:var(--ink);padding:calc(14px + env(safe-area-inset-top,0px)) 0 110px;font-family:"Urbanist",sans-serif}
+.mi{--o1:#F5A12B;--o2:#EE6A14;--co:#F0584B;--sky:#DFF1FB;--sky2:#C9E7F7;--ink:#14161A;--mut:#7B8494;--card:#fff;--sh:0 14px 34px -22px rgba(24,36,70,.30),0 0 0 1px rgba(24,36,70,.04);color:var(--ink);padding:calc(14px + env(safe-area-inset-top,0px)) 0 110px;font-family:"Urbanist",sans-serif}
 .mi *{box-sizing:border-box}
 .mi button,.mi a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mi button{border:0;background:none;padding:0;text-align:left}
@@ -87,13 +99,13 @@
 
 /* cabecera (Livingo): avatar + saludo + campana + botón oscuro */
 .mi-top{display:flex;align-items:center;gap:10px}
-.mi-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;flex:none;box-shadow:0 8px 18px -8px rgba(238,106,20,.7)}
+.mi-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--o2),var(--co));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;flex:none;box-shadow:0 8px 18px -8px rgba(238,106,20,.7)}
 .mi-hi{flex:1;min-width:0;line-height:1.15}.mi-hi small{display:block;color:var(--mut);font-size:13px;font-weight:600}.mi-hi b{font-size:17px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mi-circ{position:relative;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--sh);flex:none}
 .mi-circ .ic{width:21px;height:21px}.mi-circ.dark{background:var(--ink);color:#fff}
-.mi-circ i{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--o2);color:#fff;font:800 10.5px/19px "Urbanist",sans-serif;text-align:center;padding:0 5px;border:2px solid #fff;font-style:normal}
+.mi-circ i{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--co);color:#fff;font:800 10.5px/19px "Urbanist",sans-serif;text-align:center;padding:0 5px;border:2px solid #fff;font-style:normal}
 
-.mi-t{font-size:31px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:22px 0 6px}.mi-t b{font-weight:800}
+.mi-t{font-size:29px;line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:22px 0 12px}.mi-t b{font-weight:800}
 .mi-fecha{margin:0 0 16px;color:var(--mut);font-size:14px;font-weight:600}
 
 /* chips (Livingo) */
@@ -120,7 +132,7 @@
 .mi-go{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#F1F3F7;display:grid;place-items:center;font-style:normal}.mi-go .ic{width:16px;height:16px}
 
 .mi-sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 12px}
-.mi-sec h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0}.mi-sec a{font-size:13.5px;font-weight:700;color:var(--o2)}
+.mi-sec h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0}.mi-sec a{font-size:13.5px;font-weight:700;color:var(--co)}
 
 /* columnas Planeadas / Retrasadas / Restantes (Construction App: "Planned Progress") */
 .mi-plan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;padding:16px 12px 12px;border-radius:30px;background:var(--card);box-shadow:var(--sh)}
@@ -160,3 +172,35 @@
 .mi-plus{width:40px;height:40px;border-radius:14px;background:#F1F3F7;display:grid;place-items:center;flex:none}.mi-plus .ic{width:19px;height:19px}
 .mi-row-t{flex:1;min-width:0}.mi-row-t b{display:block;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi-row-t small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
 .mi-ring{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center}.mi-ring svg{position:absolute;inset:0}.mi-ring b{font-size:11px;font-weight:800;position:relative}
+
+/* ---- Livingo: buscador con botón de filtro negro ---- */
+.mi-search{display:flex;align-items:center;gap:10px;margin:16px 0 14px;padding:6px 6px 6px 16px;height:58px;border-radius:99px;background:#fff;box-shadow:var(--sh);color:#8A93A3;font-weight:600;font-size:14.5px}
+.mi-search>.ic{width:20px;height:20px;flex:none;color:#14161A}.mi-search>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-search>i{width:46px;height:46px;border-radius:50%;background:#14161A;color:#fff;display:grid;place-items:center;flex:none;font-style:normal}.mi-search>i .ic{width:20px;height:20px}
+
+/* ---- Submittals Tracker: pestañas con subrayado coral ---- */
+.mi-tabs{display:flex;gap:22px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none;border-bottom:1px solid #E6EAF1}.mi-tabs::-webkit-scrollbar{display:none}
+.mi .mi-tabs>a{flex:none;position:relative;padding:12px 0 13px;font-weight:700;font-size:14.5px;color:#8A93A3}
+.mi .mi-tabs>a.on{color:var(--co)}.mi .mi-tabs>a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--co)}
+
+/* ---- Submittals Tracker: tarjeta de proyecto (logo coral, estado, fechas, equipo) sobre azul cielo (Livingo) ---- */
+.mi-proj{padding:14px;border-radius:30px;background:linear-gradient(180deg,var(--sky),#EAF6FC);box-shadow:var(--sh)}
+.mi-proj-h{display:flex;align-items:center;gap:12px}
+.mi-proj-logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(135deg,#F46A5A,var(--co));color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 20px -10px rgba(240,88,75,.8)}.mi-proj-logo .ic{width:25px;height:25px}
+.mi-proj-t{flex:1;min-width:0}.mi-proj-t b{display:block;font-size:17px;font-weight:800;line-height:1.15}.mi-proj-t small{display:block;font-size:12.5px;color:#5E7384;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-proj-h em{font-style:normal;font-size:12px;font-weight:800;color:#4C5BD4;background:#E3E6FF;padding:6px 11px;border-radius:99px;flex:none}
+.mi-fechas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mi-fechas>div{display:flex;align-items:center;gap:8px;padding:10px;border-radius:18px;background:#fff;min-width:0}
+.mi-fi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}.mi-fi .ic{width:17px;height:17px}.mi-fi.or{background:#FFEAD3;color:#EE7A14}.mi-fi.rd{background:#FDE0E5;color:#E23D5C}
+.mi-fechas small{display:block;font-size:11px;color:#8A93A3;font-weight:700}.mi-fechas b{display:block;font-size:14px;font-weight:800;white-space:nowrap}
+.mi-team{grid-column:1/-1;flex-direction:row;justify-content:space-between;gap:8px!important}.mi-team>span{display:flex}
+.mi-team u{width:28px;height:28px;border-radius:50%;border:2px solid #fff;color:#fff;font:800 10px/24px "Urbanist",sans-serif;text-align:center;text-decoration:none;margin-left:-8px}.mi-team u:first-child{margin-left:0}
+
+/* ---- Submittals Tracker: filas "última actividad" con ícono pastel y flecha ---- */
+.mi-acts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mi-act{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:22px;background:#fff;box-shadow:var(--sh);min-width:0}
+.mi-act-i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}.mi-act-i .ic{width:20px;height:20px}
+.mi-act-i.bl{background:#E3EBFD;color:#4C7CF0}.mi-act-i.or{background:#FFEAD3;color:#EE7A14}.mi-act-i.rd{background:#FDE0E5;color:#E23D5C}.mi-act-i.gr{background:#DDF5EA;color:#14A56B}
+.mi-act-t{flex:1;min-width:0}.mi-act-t b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}.mi-act-t small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.mi-act>i{width:30px;height:30px;border-radius:50%;background:#F1F3F7;display:grid;place-items:center;flex:none;font-style:normal}.mi-act>i .ic{width:14px;height:14px}
+.mi-go{background:var(--sky)!important}

@@ -10,6 +10,7 @@ import { T, espDe, ubic, vAvance, vEntregables, vHonorarios, vPanel, vProveedore
 import type { Bim } from './bim';
 import './shell.css';
 import './movil.css';
+import { abrirMas } from './movil-nav';
 import { iniciarAuth, perfil, salir, alCambiarSesion, ROL_TXT } from './auth';
 import { mostrarAcceso, cerrarAcceso, mostrarAprobacion, mostrarNuevaClave } from './login';
 import { conectarPresencia, desconectarPresencia, alCambiarPresencia, informarUbicacion, type Presente } from './presence';
@@ -264,7 +265,18 @@ function renderChrome(): void {
   const ab = listaNovedades().filter((n) => n.estado !== 'Cerrada').length;
   const href = (k: string) => k === 'bim' ? 'bim-' + (S.espUser || 'arq') : k === 'fontana' ? 'hoteles/la-fontana' : k === 'habitacion-216' ? 'fontana/216/gemelo' : k;
   $('rail').innerHTML = `<button class="logo" data-act="salir" title="${esc(perfil?.nombre ?? '')} · Cerrar sesión"><img src="logos/baco.png" alt="BACO"></button>`
-    + NAV_SEC.flatMap(([, ks]) => ks).map((k) => { const n = NAV.find((x) => x[0] === k); if (!n) return ''; return `<a href="#${href(k)}" ${sec === k ? 'aria-current="page"' : ''} aria-label="${n[1]}">${ic(n[2])}<span class="lbl">${n[1]}</span><span class="rtx">${n[1].split(' ')[0]}</span>${k === 'novedades' && ab ? `<span class="dot">${ab}</span>` : ''}</a>`; }).join('');
+    + NAV_SEC.flatMap(([, ks]) => ks).map((k) => { const n = NAV.find((x) => x[0] === k); if (!n) return ''; return `<a class="rl-d" href="#${href(k)}" ${sec === k ? 'aria-current="page"' : ''} aria-label="${n[1]}">${ic(n[2])}<span class="lbl">${n[1]}</span><span class="rtx">${n[1].split(' ')[0]}</span>${k === 'novedades' && ab ? `<span class="dot">${ab}</span>` : ''}</a>`; }).join('');
+  // móvil: píldora de 5 botones; el resto de secciones va en la hoja «Más»
+  { const rt = route, activo = (k: string) => (k === 'inicio' ? rt === 'panel' : k === 'bim' ? sec === 'bim' : k === 'novedades' ? sec === 'novedades' : k === 'avance' ? rt.startsWith('avance') : !['panel', 'avance'].some((x) => rt.startsWith(x)) && sec !== 'bim' && sec !== 'novedades');
+    const it = (k: string, h: string, icono: string, t: string, extra = '') => `<a class="rl-m" href="${h}" ${activo(k) ? 'aria-current="page"' : ''} aria-label="${t}">${ic(icono)}${extra}</a>`;
+    $('rail').insertAdjacentHTML('beforeend', it('inicio', '#panel', 'obra', 'Inicio') + it('bim', '#' + href('bim'), 'cube', 'Modelo BIM') + it('novedades', '#novedades', 'pin', 'Novedades', ab ? `<span class="dot">${ab}</span>` : '') + it('avance', '#avance', 'avance', 'Avance')
+      + `<button class="rl-m" id="btnMas" ${activo('mas') ? 'aria-current="page"' : ''} aria-label="Más secciones"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></button>`);
+    $('btnMas')?.addEventListener('click', () => abrirMas([
+      { href: '#mapa', label: 'Hoteles Colombia', sub: 'Mapa del portafolio', icon: 'globe' }, { href: '#hoteles/la-fontana', label: 'Gemelo La Fontana', sub: 'Torre Suites en 3D', icon: 'obra' },
+      { href: '#fontana/216/gemelo', label: 'Habitación 216', sub: 'Gemelo de la suite', icon: 'eye' }, { href: '#plan', label: 'Planeación', sub: 'Cronograma por semana', icon: 'plan' },
+      { href: '#resumen', label: 'Resumen', sub: 'Filtros y detalle', icon: 'panel' }, { href: '#qr', label: 'Códigos QR', sub: 'Por habitación y zona', icon: 'qr' },
+      { href: '#equipo', label: 'Equipo', sub: 'Personas y roles', icon: 'user' }, { act: 'asAbrir', label: 'Asistente BIM', sub: 'Pregúntale a la obra', icon: 'spark' },
+      { act: 'salir', label: 'Cerrar sesión', sub: perfil?.nombre ?? '', icon: 'logout' }])); }
   const m = migasActuales();
   const atras = m.length > 1 ? m[m.length - 2][1] : '';
   $('topbar').innerHTML = `
