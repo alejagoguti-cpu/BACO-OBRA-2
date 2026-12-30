@@ -64,3 +64,23 @@
   #app .scene-panel,#app .scene-heading{border-radius:28px}
   #app .scene-panel .btn,#app .scene-panel button,#app .scene-panel a.btn{border-radius:99px}
 }
+
+/* ---------- Inicio (Resumen): chips por especialidad + tarjetas de datos + foto hero ---------- */
+.m-chips{display:none}
+@media (max-width:720px){
+  #app .m-chips{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 14px;padding:2px 16px 4px;scrollbar-width:none}
+  #app .m-chips::-webkit-scrollbar{display:none}
+  #app .m-chips .chip{flex:none;font-size:13.5px;padding:10px 16px}
+  /* los tres indicadores pasan a tarjetas pequeñas de datos */
+  #app .page div:has(>.kchip){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;width:100%}
+  #app .page .kchip{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 12px 13px;border-radius:22px;background:var(--m-card);border:1px solid rgba(14,27,46,.06);box-shadow:0 14px 30px -24px rgba(14,27,46,.4);min-width:0}
+  #app .page .kchip .ic2{width:34px;height:34px;box-shadow:none;background:var(--m-sky);color:var(--m-pill)}
+  #app .page .kchip .ic2 .ic{width:17px;height:17px}
+  #app .page .kchip b{font-size:20px;white-space:nowrap}
+  #app .page .kchip small{font-size:11px;line-height:1.25;display:block}
+  /* foto: tarjeta hero grande con etiqueta de vidrio */
+  #app .page .card.photo{border-radius:30px;box-shadow:0 24px 50px -28px rgba(14,27,46,.55)}
+  #app .page .card.photo .frame{aspect-ratio:4/4.3}
+  #app .page .card.photo .tag{left:14px;right:14px;bottom:14px;border-radius:99px;background:rgba(14,27,46,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+  #app .page .card.photo .tag small{color:rgba(255,255,255,.85)}
+}

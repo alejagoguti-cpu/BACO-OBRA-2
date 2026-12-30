@@ -139,6 +139,7 @@ export function vPanel(): string {
       <div class="kchip"><span class="ic2">${ic('honorarios')}</span><span><b>${cnt(iv(fact), 'M')}</b><small>Inversión ejecutada</small></span></div>
       <div class="kchip"><span class="ic2">${ic('bell')}</span><span><b>${cnt(ab.length)}</b><small>Novedades abiertas</small></span></div></div>`)}
   <p class="muted" style="margin-top:-10px">Hoy es ${hoy.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · mes ${S.mes} de ${T()} del contrato</p>
+  <div class="m-chips" role="group" aria-label="Especialidades">${['arq', 'hid', 'ele', 'coo'].map((e) => `<button class="chip" data-act="abrirBim" data-v="${e}">${e === 'coo' ? 'Pruebas y entrega' : espDe(e).corto}</button>`).join('')}</div>
   <div class="cols">
     <div class="col">
       <section class="card"><div class="chead" style="align-items:center"><div style="display:flex;gap:12px;align-items:center"><span class="badge" style="background:${ETAPAS[et].c}">${et}</span><div><h2>Etapa ${et} · ${ETAPAS[et].s}</h2><p class="sub">${ETAPAS[et].n}</p></div></div></div>
