@@ -1,7 +1,7 @@
 /* Rediseño móvil (≤720px) · estilo "Livingo": blanco roto, tarjetas muy redondeadas, píldora de navegación oscura con círculo activo blanco,
    chips en píldora y tarjetas de datos pequeñas. Solo afecta celulares; escritorio queda igual. */
 @media (max-width:720px){
-  #app{--m-ink:#0E1B2E;--m-pill:#101C30;--m-pill-ic:#9FB0C6;--m-sky:#E4F0F8;--m-card:#FFFFFF;--m-r:28px;--m-gold:#B79E66}
+  #app{--m-ink:#0E1B2E;--m-pill:#15171C;--m-pill-ic:#9FB0C6;--m-sky:#E4F0F8;--m-card:#FFFFFF;--m-r:28px;--m-gold:#B79E66}
 
   /* ---------- navegación inferior: píldora oscura, ícono activo = círculo blanco ---------- */
   #app .rail,#app .rail.side{
@@ -65,22 +65,98 @@
   #app .scene-panel .btn,#app .scene-panel button,#app .scene-panel a.btn{border-radius:99px}
 }
 
-/* ---------- Inicio (Resumen): chips por especialidad + tarjetas de datos + foto hero ---------- */
-.m-chips{display:none}
+/* ======================================================================================================
+   INICIO MÓVIL · mezcla de las 3 referencias (Submittals Tracker + Construction Mobile App + Livingo)
+   Fondo durazno, tarjetas blancas muy redondeadas, acento naranja/ámbar, verde/rojo/azul de estado,
+   píldora de navegación negra. Solo aplica a la vista .mi (≤720px).
+   ====================================================================================================== */
 @media (max-width:720px){
-  #app .m-chips{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 14px;padding:2px 16px 4px;scrollbar-width:none}
-  #app .m-chips::-webkit-scrollbar{display:none}
-  #app .m-chips .chip{flex:none;font-size:13.5px;padding:10px 16px}
-  /* los tres indicadores pasan a tarjetas pequeñas de datos */
-  #app .page div:has(>.kchip){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;width:100%}
-  #app .page .kchip{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 12px 13px;border-radius:22px;background:var(--m-card);border:1px solid rgba(14,27,46,.06);box-shadow:0 14px 30px -24px rgba(14,27,46,.4);min-width:0}
-  #app .page .kchip .ic2{width:34px;height:34px;box-shadow:none;background:var(--m-sky);color:var(--m-pill)}
-  #app .page .kchip .ic2 .ic{width:17px;height:17px}
-  #app .page .kchip b{font-size:20px;white-space:nowrap}
-  #app .page .kchip small{font-size:11px;line-height:1.25;display:block}
-  /* foto: tarjeta hero grande con etiqueta de vidrio */
-  #app .page .card.photo{border-radius:30px;box-shadow:0 24px 50px -28px rgba(14,27,46,.55)}
-  #app .page .card.photo .frame{aspect-ratio:4/4.3}
-  #app .page .card.photo .tag{left:14px;right:14px;bottom:14px;border-radius:99px;background:rgba(14,27,46,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
-  #app .page .card.photo .tag small{color:rgba(255,255,255,.85)}
+  #app,#app h1,#app h2,#app h3{--f:"Urbanist","Archivo",Arial,sans-serif;font-family:"Urbanist","Archivo",Arial,sans-serif}
+  #app{--bg:#F4F6FA;--bg2:#FFFFFF;--card:#FFFFFF;--soft:#F1F3F7;--line:#E4E8EF;--muted:#7B8494;--ink:#14161A}
+  body{background:#F4F6FA}
+  body:has(.page .mi) #topbar{display:none}
+  #app .page:has(.mi){background:linear-gradient(180deg,#FFFFFF 0%,#F4F6FA 46%,#EEF1F6 100%)}
+  #app .page:has(.mi){padding-top:0}
+  #app .page:has(.mi) .wrap{padding:0 16px}
 }
+.mi{--o1:#F5A12B;--o2:#EE6A14;--ink:#14161A;--mut:#7B8494;--card:#fff;--sh:0 14px 34px -22px rgba(24,36,70,.30),0 0 0 1px rgba(24,36,70,.04);color:var(--ink);padding:calc(14px + env(safe-area-inset-top,0px)) 0 110px;font-family:"Urbanist",sans-serif}
+.mi *{box-sizing:border-box}
+.mi button,.mi a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mi button{border:0;background:none;padding:0;text-align:left}
+.mi-cargando{padding:80px 0;text-align:center;color:var(--mut)}
+
+/* cabecera (Livingo): avatar + saludo + campana + botón oscuro */
+.mi-top{display:flex;align-items:center;gap:10px}
+.mi-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em;flex:none;box-shadow:0 8px 18px -8px rgba(238,106,20,.7)}
+.mi-hi{flex:1;min-width:0;line-height:1.15}.mi-hi small{display:block;color:var(--mut);font-size:13px;font-weight:600}.mi-hi b{font-size:17px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-circ{position:relative;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--sh);flex:none}
+.mi-circ .ic{width:21px;height:21px}.mi-circ.dark{background:var(--ink);color:#fff}
+.mi-circ i{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--o2);color:#fff;font:800 10.5px/19px "Urbanist",sans-serif;text-align:center;padding:0 5px;border:2px solid #fff;font-style:normal}
+
+.mi-t{font-size:31px;line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:22px 0 6px}.mi-t b{font-weight:800}
+.mi-fecha{margin:0 0 16px;color:var(--mut);font-size:14px;font-weight:600}
+
+/* chips (Livingo) */
+.mi-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px;scrollbar-width:none}.mi-chips::-webkit-scrollbar{display:none}
+.mi .mi-chips>*{flex:none;padding:12px 18px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px rgba(24,36,70,.07);font-weight:700;font-size:14.5px;color:#5C6575}
+.mi .mi-chips>.on{background:var(--ink);color:#fff}
+
+/* hero (Construction App + Livingo): imagen grande, etiqueta de vidrio y pastilla de avance */
+.mi-hero{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/4.1;box-shadow:0 26px 50px -28px rgba(24,36,70,.55);background:#E3E7EE}
+.mi-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.mi-star{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:6px;padding:8px 13px 8px 10px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-weight:800;font-size:13.5px}
+.mi-star .ic{width:16px;height:16px;color:var(--o2)}
+.mi-glass{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:99px;background:rgba(20,22,26,.42);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.mi-glass-i{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none}.mi-glass-i .ic{width:21px;height:21px}
+.mi-glass b{display:block;font-size:16.5px;font-weight:800}.mi-glass small{display:block;font-size:12.5px;opacity:.86;font-weight:600}
+
+/* tarjetas con % y flecha (Construction App: "Finishing Work 67%") */
+.mi-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mi button.mi-card{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px 16px 14px;border-radius:26px;background:var(--card);box-shadow:var(--sh);min-height:132px}
+.mi button.mi-bar,.mi button.mi-card{width:100%}
+.mi-card small{font-size:14px;font-weight:700;color:#3A4352;padding-right:34px}
+.mi-card b{font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.mi-card-f{font-size:12.5px;color:var(--mut);font-weight:600;margin-top:auto}
+.mi-go{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#F1F3F7;display:grid;place-items:center;font-style:normal}.mi-go .ic{width:16px;height:16px}
+
+.mi-sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 12px}
+.mi-sec h2{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0}.mi-sec a{font-size:13.5px;font-weight:700;color:var(--o2)}
+
+/* columnas Planeadas / Retrasadas / Restantes (Construction App: "Planned Progress") */
+.mi-plan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;padding:16px 12px 12px;border-radius:30px;background:var(--card);box-shadow:var(--sh)}
+.mi-col{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(var(--h) + 118px);padding:12px 12px 10px;border-radius:22px;color:#fff;overflow:hidden}
+.mi-col i{position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px)}
+.mi-col b{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.03em}.mi-col small{font-size:13px;font-weight:700;opacity:.92;margin:3px 0 10px}
+.mi-col span{display:block;padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.22);font-size:11.5px;font-weight:700;text-align:center;white-space:nowrap}
+.mi-col.a{background:linear-gradient(180deg,#F8B340,#F29A1F)}.mi-col.b{background:linear-gradient(180deg,#F57A1F,#E8560C)}.mi-col.c{background:linear-gradient(180deg,#D4D9E1,#BCC3CE);color:#2F3744}.mi-col.c span{background:rgba(255,255,255,.4)}
+
+/* cajas blancas (Submittals Tracker): dona + leyenda + tarjetas con ícono */
+.mi-box{padding:18px 16px 16px;border-radius:30px;background:var(--card);box-shadow:var(--sh)}
+.mi-box-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}.mi-box-h b{display:block;font-size:17px;font-weight:800}.mi-box-h small{color:var(--mut);font-size:12.5px;font-weight:600}
+.mi-logo{width:46px;height:46px;border-radius:15px;background:#FFF1E3;color:var(--o2);display:grid;place-items:center;flex:none}.mi-logo .ic{width:22px;height:22px}
+.mi-dona-row{display:flex;align-items:center;gap:14px}
+.mi-dona{position:relative;width:162px;flex:none}.mi-dona svg{width:100%;display:block}
+.mi-dona-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.mi-dona-c b{font-size:30px;font-weight:800;line-height:1}.mi-dona-c small{font-size:11.5px;color:var(--mut);font-weight:700}
+.mi-leyenda{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:grid;gap:10px}
+.mi-leyenda li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#465062}.mi-leyenda i{width:10px;height:10px;border-radius:50%;flex:none}.mi-leyenda b{margin-left:auto;font-size:15px;color:var(--ink)}
+.mi-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.mi-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;background:#F4F6FA}
+.mi-tile-i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}.mi-tile-i .ic{width:19px;height:19px}
+.mi-tile-i.bl{background:#E3EBFD;color:#4C7CF0}.mi-tile-i.or{background:#FFEAD3;color:#EE7A14}.mi-tile-i.rd{background:#FDE0E5;color:#E23D5C}.mi-tile-i.gr{background:#DDF5EA;color:#14A56B}
+.mi-tile b{display:block;font-size:21px;line-height:1.05;font-weight:800}.mi-tile small{font-size:11.5px;color:var(--mut);font-weight:700;line-height:1.2;display:block}
+
+/* barras naranjas con % (Submittals Tracker: "No. of Employees") */
+.mi-note{margin:0 0 12px;color:var(--mut);font-size:13px;font-weight:600}
+.mi-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.mi-bar{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mi-trk{position:relative;width:100%;max-width:62px;height:176px;border-radius:22px;background:#EEF1F6;display:flex;align-items:flex-end;overflow:hidden}
+.mi-trk i{display:block;width:100%;border-radius:22px;background:linear-gradient(180deg,#F8B340,#EE7A14);position:relative}
+.mi-trk em{position:absolute;left:50%;top:8px;transform:translateX(-50%);font:800 12px/1 "Urbanist",sans-serif;color:#fff;background:rgba(0,0,0,.18);padding:4px 7px;border-radius:99px;font-style:normal;white-space:nowrap}
+.mi-bar small{font-size:12.5px;font-weight:800}.mi-bar u{text-decoration:none;font-size:11px;color:var(--mut);font-weight:700}
+
+/* lista con anillo (Construction App: "Installed") */
+.mi-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mi-row{min-width:0;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:24px;background:var(--card);box-shadow:var(--sh)}
+.mi-plus{width:40px;height:40px;border-radius:14px;background:#F1F3F7;display:grid;place-items:center;flex:none}.mi-plus .ic{width:19px;height:19px}
+.mi-row-t{flex:1;min-width:0}.mi-row-t b{display:block;font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi-row-t small{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.mi-ring{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center}.mi-ring svg{position:absolute;inset:0}.mi-ring b{font-size:11px;font-weight:800;position:relative}
