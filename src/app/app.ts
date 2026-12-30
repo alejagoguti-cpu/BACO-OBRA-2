@@ -9,6 +9,7 @@ import { OBRA, cargarObra, marcar, porEsp, porHab, porFrente, realAct, fechaCort
 import { T, espDe, ubic, vAvance, vEntregables, vHonorarios, vPanel, vProveedores, vQR, vAsistente, responderIA, WA_LOG_SEED, type WaEntry, rowNov } from './pages';
 import type { Bim } from './bim';
 import './shell.css';
+import './movil.css';
 import { iniciarAuth, perfil, salir, alCambiarSesion, ROL_TXT } from './auth';
 import { mostrarAcceso, cerrarAcceso, mostrarAprobacion, mostrarNuevaClave } from './login';
 import { conectarPresencia, desconectarPresencia, alCambiarPresencia, informarUbicacion, type Presente } from './presence';

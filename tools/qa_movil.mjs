@@ -1,0 +1,16 @@
+// Capturas de la app en celular (390x844). Uso: node tools/qa_movil.mjs <carpeta> [base]
+import puppeteer from 'puppeteer-core';
+const OUT = process.argv[2] || '.';
+const BASE = process.argv[3] || 'http://127.0.0.1:5199/BACO-OBRA/';
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', protocolTimeout: 240000, args: ['--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const p = await b.newPage(); p.on('framenavigated', () => {});
+await p.emulate({ viewport: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1' });
+const err = []; p.on('pageerror', e => err.push(e.message.slice(0, 120)));
+const rutas = [['login', ''], ['mapa', '?demo#mapa'], ['novedades', '?demo#novedades'], ['avance', '?demo#avance']];
+for (const [n, q] of rutas) {
+  await p.goto(BASE + q, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
+  await new Promise(r => setTimeout(r, 13000));
+  await p.addStyleTag({ content: '*{animation:none!important;transition:none!important}' }).catch(() => {}); await new Promise(r => setTimeout(r, 800)); await p.screenshot({ path: `${OUT}/${n}.png` }).catch(e => console.log(n, 'fallo captura', e.message.slice(0, 60)));
+  console.log(n, 'ok');
+}
+console.log('errores', err.slice(0, 5).join(' | ') || 'ninguno'); await b.close();
