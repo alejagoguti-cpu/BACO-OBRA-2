@@ -1,7 +1,7 @@
 // Prueba el flujo WhatsApp → novedades/pedidos → bandeja (modo simulación) en celular. Uso: node tools/qa_whatsapp.mjs <carpeta> [base]
 import puppeteer from 'puppeteer-core';
 const OUT = process.argv[2] || '.';
-const BASE = process.argv[3] || 'http://127.0.0.1:5199/BACO-OBRA/';
+const BASE = process.argv[3] || 'http://127.0.0.1:5199/BACO-OBRA-2/';
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', protocolTimeout: 240000, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const p = await b.newPage();
 await p.emulate({ viewport: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true } });

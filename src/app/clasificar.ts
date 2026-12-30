@@ -50,7 +50,8 @@ export function clasificar(texto: string): Clasif {
   const frase = t.split(/[.!?\n]/)[0].trim().slice(0, 90);
   const titulo = frase.charAt(0).toUpperCase() + frase.slice(1);
   if (pedido && !(novedad && cantidad === null)) {
-    const nombre = item || t.replace(MARCA_PEDIDO, '').trim().slice(0, 60) || 'Material';
+    const sinVerbo = t.replace(/(?<![\wáéíóúñ])(necesito|necesitamos|necesitan|pido|pedimos|solicito|solicitamos|requiero|requerimos|me faltan?|nos faltan?|faltan?|falta|se acab(?:ó|o|aron)|pedido|pedir|enviar(?:me|nos)?|mandar(?:me|nos)?|traer(?:me|nos)?|comprar|reponer|por favor|urgente)(?![\wáéíóúñ])/gi, ' ').replace(/\s+/g, ' ').replace(/^\s*(el|la|los|las|un|una|unos|unas|de)\s+/i, '').trim();
+    const nombre = item || sinVerbo.slice(0, 60) || 'Material';
     return { clase: 'pedido', titulo: `${cantidad ?? ''} ${unidad !== 'und' ? unidad + ' de ' : ''}${nombre}`.trim(), descripcion: t, tipo: 'nueva', item: nombre, cantidad, unidad, ...base };
   }
   if (novedad || t.length > 25) {

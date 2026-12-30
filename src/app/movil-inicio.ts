@@ -174,9 +174,10 @@ export function vInicioMovil(): string {
 export function hoja(html: string, id = 'mihoja'): HTMLElement {
   document.getElementById(id)?.remove();
   const ov = document.createElement('div'); ov.id = id; ov.className = 'mas-ov';
-  ov.innerHTML = `<div class="mas-sheet" role="dialog"><span class="mas-grip"></span>${html}</div>`;
+  ov.innerHTML = `<div class="mas-sheet" role="dialog" aria-modal="true" aria-label="Formulario"><span class="mas-grip"></span>${html}</div>`;
+  const previo = document.activeElement as HTMLElement | null; ov.addEventListener('hoja:cerrada', () => previo?.focus?.());
   ov.addEventListener('click', (e) => { if (e.target === ov) ov.remove(); });
-  document.body.appendChild(ov); return ov;
+  document.body.appendChild(ov); (ov.querySelector('input,textarea,select,button') as HTMLElement | null)?.focus?.({ preventScroll: true }); return ov;
 }
 function notificaciones(): void {
   const ab = listaNovedades().filter((n) => n.estado !== 'Cerrada').sort((a, b) => b.ts - a.ts);
@@ -248,3 +249,6 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => { const t = e.target as HTMLElement; if (t.id === 'miq') buscar((t as HTMLInputElement).value); });
 document.addEventListener('submit', (e) => { if ((e.target as HTMLElement).matches('.mi-search')) e.preventDefault(); });
+
+/* Esc cierra cualquier hoja inferior abierta y devuelve el foco a donde estaba */
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const o = document.getElementById('mihoja') ?? document.getElementById('masov'); if (o) { o.dispatchEvent(new Event('hoja:cerrada')); o.remove(); } });

@@ -314,3 +314,14 @@ div.bd-k{cursor:default}.bd-k b{font-size:30px;font-weight:800;line-height:1;col
   .bd-lista{grid-template-columns:minmax(0,1fr)}.bd-seg{display:flex}.bd-seg>button{padding:9px 14px}
   .bd-item-h em{margin-left:auto}
 }
+
+/* QA: áreas de toque mínimas en el inicio móvil */
+.mi-sec a{display:inline-flex;align-items:center;min-height:36px;padding:0 4px;margin:-8px -4px}
+.mi .mi-tabs>a{min-height:44px;display:flex;align-items:center;padding-top:0;padding-bottom:0}
+.mi .mi-week>button{min-height:64px}
+
+/* QA: teléfono en horizontal (ancho > 720 pero poco alto): la barra vertical no puede salirse de la pantalla */
+@media (max-height:560px) and (min-width:721px){
+  #app .rail{top:10px;bottom:10px;transform:none;max-height:calc(100vh - 20px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  #app .rail::-webkit-scrollbar{display:none}
+}

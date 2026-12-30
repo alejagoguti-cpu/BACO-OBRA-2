@@ -1,7 +1,7 @@
 // Capturas de la app en celular (390x844). Uso: node tools/qa_movil.mjs <carpeta> [base]
 import puppeteer from 'puppeteer-core';
 const OUT = process.argv[2] || '.';
-const BASE = process.argv[3] || 'http://127.0.0.1:5199/BACO-OBRA/';
+const BASE = process.argv[3] || 'http://127.0.0.1:5199/BACO-OBRA-2/';
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', protocolTimeout: 240000, args: ['--ignore-gpu-blocklist', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const p = await b.newPage(); p.on('framenavigated', () => {});
 await p.emulate({ viewport: { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1' });

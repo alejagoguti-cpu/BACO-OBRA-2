@@ -1,6 +1,6 @@
 // Detecta textos que se salen de su caja o de la pantalla en celular (390x844). Uso: node tools/qa_desborde.mjs [base]
 import puppeteer from 'puppeteer-core';
-const BASE = process.argv[2] || 'http://127.0.0.1:5199/BACO-OBRA/';
+const BASE = process.argv[2] || 'http://127.0.0.1:5199/BACO-OBRA-2/';
 const W = +(process.env.ANCHO || 390);
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', protocolTimeout: 240000, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const p = await b.newPage();
