@@ -42,3 +42,25 @@
   #app .mapcard,#app .mapcard.cities{left:12px!important;right:12px;top:auto;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:44vh;border-radius:var(--m-r)}
   #app .mapcard .glass,#app .mapcard.cities .glass{max-height:44vh;overflow:auto;border-radius:var(--m-r);background:var(--m-card);box-shadow:0 22px 50px -20px rgba(14,27,46,.45)}
 }
+
+/* ---------- Novedades sobre el gemelo 3D: resumen compacto arriba + lista como hoja inferior (sin superponerse) ---------- */
+@media (max-width:720px){
+  body .nv-side{left:12px;right:12px;width:auto;top:calc(max(12px,env(safe-area-inset-top,0px)) + 58px);bottom:auto;max-height:min(212px,27vh);overflow:auto;padding:14px 16px;gap:10px;border-radius:28px;scrollbar-width:none}
+  body .nv-side::-webkit-scrollbar{display:none}
+  body .nv-listap{left:12px;right:12px;width:auto;top:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-height:44vh;overflow:auto;padding:16px;border-radius:28px;box-shadow:0 22px 50px -20px rgba(14,27,46,.45)}
+  body .nv-det,body .nv-form-p{left:12px;right:12px;width:auto;top:auto;bottom:calc(86px + env(safe-area-inset-bottom,0px));max-height:62vh;overflow:auto;border-radius:28px}
+}
+
+/* ---------- Medidores: nunca se salen de la tarjeta ---------- */
+@media (max-width:720px){
+  #app .gwrap{flex-wrap:nowrap;gap:12px}
+  #app .gwrap>div:first-child{min-width:0;flex:1 1 0}
+  #app .gwrap>div:first-child *{white-space:normal}
+  #app .gwrap svg{width:44%;max-width:170px;height:auto;flex:none}
+}
+
+/* ---------- Obra 3D: paneles con el mismo lenguaje (radio grande, botones en píldora) ---------- */
+@media (max-width:720px){
+  #app .scene-panel,#app .scene-heading{border-radius:28px}
+  #app .scene-panel .btn,#app .scene-panel button,#app .scene-panel a.btn{border-radius:99px}
+}
